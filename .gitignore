@@ -1,0 +1,30 @@
+# Build outputs
+bin/
+obj/
+build-verify/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code / VS
+.idea/
+.vscode/
+.vs/
+
+# Logs
+*.log
+
+# ASP.NET local settings
+appsettings.Development.json
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# OS files
+.DS_Store
+Thumbs.db

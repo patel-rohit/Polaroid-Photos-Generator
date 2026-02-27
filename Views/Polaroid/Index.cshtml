@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Polaroid Generator";
+}
+
+<link rel="stylesheet" href="~/css/polaroid.css" asp-append-version="true" />
+
+<section class="page-wrap">
+    <aside class="controls">
+        <h1>Polaroid A4 Generator</h1>
+        <p class="hint">Upload photos, edit crop/zoom/rotation/position, then confirm to lock and download a print-ready A4 PDF.</p>
+
+        <div class="action-row">
+            <label class="upload-btn" for="imageInput">Choose Images</label>
+            <input id="imageInput" type="file" accept="image/*" multiple />
+            <label class="checkbox-line">
+                <input id="naturalRotationToggle" type="checkbox" checked />
+                <span>Natural card rotation</span>
+            </label>
+            <button id="confirmBtn" type="button" disabled>Confirm & Download PDF</button>
+            <button id="resetBtn" type="button" disabled>Reset</button>
+        </div>
+
+        <section id="editorPanel" class="editor-panel disabled">
+            <h2>Selected Photo</h2>
+            <label>
+                Caption
+                <input id="captionText" type="text" maxlength="40" placeholder="Optional caption" />
+            </label>
+            <label>
+                Zoom
+                <input id="zoomRange" type="range" min="1" max="3" value="1" step="0.01" />
+            </label>
+            <label>
+                Image Rotate
+                <input id="rotateRange" type="range" min="-45" max="45" value="0" step="0.5" />
+            </label>
+            <label>
+                Move Left/Right
+                <input id="offsetXRange" type="range" min="-1" max="1" value="0" step="0.01" />
+            </label>
+            <label>
+                Move Up/Down
+                <input id="offsetYRange" type="range" min="-1" max="1" value="0" step="0.01" />
+            </label>
+        </section>
+
+        <p id="statusText" class="status">Upload images to begin.</p>
+    </aside>
+
+    <section class="preview-wrap">
+        <div id="a4Pages" class="a4-pages"></div>
+    </section>
+</section>
+
+<template id="polaroidTemplate">
+    <article class="polaroid" tabindex="0">
+        <div class="image-crop-box">
+            <img class="polaroid-image" alt="Uploaded image preview" />
+        </div>
+        <p class="caption-preview"></p>
+    </article>
+</template>
+
+@section Scripts {
+    <script src="~/js/polaroid.js" asp-append-version="true"></script>
+}
